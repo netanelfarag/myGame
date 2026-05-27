@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="משחק קלפי אינטימי זוגי עם משימות חמות ומרתקות, חימום, התפשטות, מגע אינטימי, אוראלי, ופינוקים מתקדמים עד לשיא הסופי של סקס חופשי.">
+    <title>חיבור אינטימי - משחק קלפים זוגי 🔥</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background sparkles & gradient -->
+    <div class="bg-gradient"></div>
+    <div class="particles-container" id="particles-container"></div>
+
+    <div class="app-container">
+        <!-- 1. SCREEN: Welcome / Intro -->
+        <section id="screen-welcome" class="screen active">
+            <div class="intro-card glass-panel">
+                <div class="luxury-badge">🔞 למבוגרים בלבד</div>
+                <h1 class="main-title">חיבור אינטימי</h1>
+                <p class="subtitle">משחק קלפים מחרמן ומקרב לערב בלתי נשכח</p>
+                
+                <div class="intro-instructions">
+                    <p>ברוכים הבאים למשחק הקלפים האינטימי שלכם. המשחק ייקח אתכם למסע חושני הדרגתי של 7 שלבים – מחימום עדין ופלירטוט, דרך התפשטות ומגע ארוטי, ועד לפינוקים מתקדמים ושיא לוהט ללא גבולות.</p>
+                    <p style="margin-top: 1rem; line-height: 1.5;">החוקים פשוטים: משכו קלף בתורכם ובצעו את המשימה המופיעה עליו. לכל משימה בשלבים הראשונים יש זמן מוקצב שמנוהל על ידי טיימר מובנה, עד שתגיעו לשלבים הסופיים שבהם הכל מותר ואין בהם שעונים.</p>
+                    <p class="warning-text">⚠️ מומלץ להכין מראש: חדר חם ואינטימי, שמן עיסוי, חומרי סיכה וקונדומים.</p>
+                </div>
+
+                <button id="btn-start" class="btn btn-primary btn-glow">התחילו את המסע 🔥</button>
+            </div>
+        </section>
+
+        <!-- 2. SCREEN: Transition / Stage Intro -->
+        <section id="screen-stage-intro" class="screen">
+            <div class="stage-intro-card glass-panel text-center">
+                <div class="stage-number-badge" id="stage-intro-num">שלב 1</div>
+                <h2 class="stage-title-large" id="stage-intro-title">חימום</h2>
+                <div class="stage-emoji" id="stage-intro-emoji">🌡️</div>
+                <p class="stage-description" id="stage-intro-desc">פלירטוט, נשיקות ומגע ראשוני עם רמז מיני.</p>
+                <button id="btn-enter-stage" class="btn btn-secondary">מוכנים, קדימה לחשוף 🃏</button>
+            </div>
+        </section>
+
+        <!-- 3. SCREEN: Main Game Screen -->
+        <section id="screen-game" class="screen">
+            <header class="game-header">
+                <div class="header-stage-info">
+                    <span class="badge badge-stage" id="game-stage-badge">שלב 1: חימום 🌡️</span>
+                </div>
+                <div class="cards-count-container">
+                    <span>קלפים שנותרו: </span>
+                    <strong id="cards-remaining">0</strong>
+                </div>
+            </header>
+
+            <main class="game-main">
+                <!-- Standard Single Card Container -->
+                <div class="card-outer-container" id="standard-deck-view">
+                    <div class="card-3d" id="main-card">
+                        <!-- Front of Card (The generic card back with beautiful pattern) -->
+                        <div class="card-side card-front">
+                            <div class="card-pattern"></div>
+                            <div class="card-logo">🃏</div>
+                            <div class="card-instruction-text">געו כדי למשוך קלף</div>
+                        </div>
+                        <!-- Back of Card (The task details) -->
+                        <div class="card-side card-back">
+                            <div class="card-tag" id="card-stage-tag">שלב 1</div>
+                            <div class="task-content">
+                                <div class="task-giver" id="task-actor">תור: גבר</div>
+                                <div class="task-text" id="task-text">כאן תופיע המשימה שלך...</div>
+                            </div>
+                            <div class="card-footer">
+                                <span class="card-footer-logo">🔥 חיבור אינטימי</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stage 5: Dual Deck View -->
+                <div class="dual-deck-container hidden" id="dual-deck-view">
+                    <div class="dual-deck-instruction">שלב 5: כל שחקן מושך מהערימה שלו בתורו!</div>
+                    <div class="decks-row">
+                        <!-- Man's Deck (Blue/Dark Purple theme) -->
+                        <div class="deck-wrapper male-deck">
+                            <div class="deck-label">🔵 תור הגבר (משימות על האישה)</div>
+                            <div class="card-3d mini-card" id="male-card">
+                                <div class="card-side card-front male-front">
+                                    <div class="card-pattern"></div>
+                                    <div class="deck-icon">🍆</div>
+                                    <div class="card-instruction-text">משוך לגבר</div>
+                                </div>
+                                <div class="card-side card-back male-back">
+                                    <div class="card-tag male-tag">שלב 5 - גבר</div>
+                                    <div class="task-content">
+                                        <div class="task-text-mini" id="male-task-text">משימה לגבר...</div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <span class="card-footer-logo">🔥 גבר</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Woman's Deck (Red/Pink/Gold theme) -->
+                        <div class="deck-wrapper female-deck">
+                            <div class="deck-label">🔴 תור האישה (משימות על הגבר)</div>
+                            <div class="card-3d mini-card" id="female-card">
+                                <div class="card-side card-front female-front">
+                                    <div class="card-pattern"></div>
+                                    <div class="deck-icon">🍑</div>
+                                    <div class="card-instruction-text">משכי לאישה</div>
+                                </div>
+                                <div class="card-side card-back female-back">
+                                    <div class="card-tag female-tag">שלב 5 - אישה</div>
+                                    <div class="task-content">
+                                        <div class="task-text-mini" id="female-task-text">משימה לאישה...</div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <span class="card-footer-logo">🔥 אישה</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Timer Circular Display (outside main for proper stacking) -->
+            <div class="timer-section hidden" id="timer-section">
+                <div class="timer-circular-container">
+                    <svg class="timer-svg" viewBox="0 0 100 100">
+                        <circle class="timer-bg-circle" cx="50" cy="50" r="45"></circle>
+                        <circle class="timer-progress-circle" cx="50" cy="50" r="45" id="timer-progress"></circle>
+                    </svg>
+                    <div class="timer-text" id="timer-text">03:00</div>
+                </div>
+                <div class="timer-controls">
+                    <button id="btn-timer-play" class="btn-icon">▶️</button>
+                    <button id="btn-timer-reset" class="btn-icon">🔄</button>
+                </div>
+            </div>
+
+            <footer class="game-footer-actions">
+                <button id="btn-skip" class="btn btn-outline hidden">⚠️ דלג קלף</button>
+                <button id="btn-next-action" class="btn btn-primary hidden">משימה הבאה 🃏</button>
+                <button id="btn-next-stage" class="btn btn-gold btn-glow hidden">המשך לשלב הבא 🔥</button>
+            </footer>
+        </section>
+
+        <!-- 4. SCREEN: Epic Game Over / Sexual Climax Screen -->
+        <section id="screen-game-over" class="screen">
+            <div class="game-over-card glass-panel text-center">
+                <div class="climax-fire animate-pulse">🔥💥🔥</div>
+                <h1 class="climax-title">השיא הסופי!</h1>
+                <p class="climax-subtitle">הגעתם לשלב האחרון בהצלחה מרובה.</p>
+                <div class="climax-body">
+                    <p>הבגדים כבר מזמן על הרצפה, הטירוף בשיאו, וההנאה שלכם מובטחת.</p>
+                    <p class="climax-bold">כעת הכל חופשי ופראי. עשו הכל מהכל, ללא גבולות, ללא חוקים וללא שעונים.</p>
+                    <p class="climax-heart">תיהנו זה מזו ושתהיה לכם גמירה מטורפת! ❤️</p>
+                </div>
+                <button id="btn-restart" class="btn btn-secondary mt-3">התחל משחק מחדש 🔄</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Sound effect tags (using synthesized Web Audio API for offline reliability, no external assets needed!) -->
+    <script src="game.js"></script>
+</body>
+</html>

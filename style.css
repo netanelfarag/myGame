@@ -1,0 +1,1131 @@
+/* ============================================================
+   🔥 חיבור אינטימי - PREMIUM INTENSE ROMANTIC DESIGN SYSTEM 🔥
+   ============================================================ */
+
+/* --- RESET & FOUNDATION --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+    --bg-dark: #070106;
+    --primary: #ff1a53;
+    --primary-glow: rgba(255, 26, 83, 0.5);
+    --secondary: #9013fe;
+    --secondary-glow: rgba(144, 19, 254, 0.4);
+    --gold: #ffd700;
+    --gold-glow: rgba(255, 215, 0, 0.5);
+    --rose-gold: #b76e79;
+    --text-light: #fdfafc;
+    --text-muted: #c8b9cc;
+    --card-bg: rgba(25, 6, 17, 0.7);
+    --border-color: rgba(255, 26, 83, 0.25);
+    --font-sans: 'Assistant', sans-serif;
+    --font-serif: 'Playfair Display', serif;
+    --neon-blue: #00f0ff;
+    --neon-blue-glow: rgba(0, 240, 255, 0.4);
+    --neon-pink: #ff007f;
+    --neon-pink-glow: rgba(255, 0, 127, 0.4);
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* Background gorgeous gradients & particles */
+.bg-gradient {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 30%, #200517 0%, #0d010a 50%, #030002 100%);
+    z-index: -2;
+    transition: background 1.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Stage specific background gradients — activated in JS via document.body class */
+body.stage-1 .bg-gradient { background: radial-gradient(circle at 50% 30%, #25061b 0%, #0e010b 60%, #030002 100%); }
+body.stage-2 .bg-gradient { background: radial-gradient(circle at 40% 40%, #35062a 0%, #150112 60%, #040003 100%); }
+body.stage-3 .bg-gradient { background: radial-gradient(circle at 60% 35%, #4a052b 0%, #1c0114 60%, #050003 100%); }
+body.stage-4 .bg-gradient { background: radial-gradient(circle at 50% 50%, #5a0435 0%, #22011b 60%, #070004 100%); }
+body.stage-5 .bg-gradient { background: radial-gradient(circle at 45% 40%, #440454 0%, #1f012e 60%, #070005 100%); }
+body.stage-6 .bg-gradient { background: radial-gradient(circle at 55% 30%, #600234 0%, #2b0022 60%, #0a0005 100%); }
+body.stage-7 .bg-gradient { background: radial-gradient(circle at 50% 30%, #750343 0%, #350035 60%, #0d0006 100%); }
+
+.particles-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    background: radial-gradient(circle, rgba(255, 26, 83, 0.4) 0%, rgba(255, 26, 83, 0) 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: floatParticle 9s infinite linear;
+}
+
+@keyframes floatParticle {
+    0% {
+        transform: translateY(105vh) scale(0.4) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.6;
+    }
+    90% {
+        opacity: 0.6;
+    }
+    100% {
+        transform: translateY(-15vh) scale(1.1) rotate(180deg);
+        opacity: 0;
+    }
+}
+
+/* --- APP CONTAINER --- */
+.app-container {
+    width: 100%;
+    max-width: 480px;
+    min-height: 100vh;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow-y: auto;
+    z-index: 1;
+}
+
+/* --- UTILITY CLASSES --- */
+.text-center {
+    text-align: center;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.mt-3 {
+    margin-top: 1.5rem;
+}
+
+/* --- PREMIUM GLASSMORPHISM PANEL --- */
+.glass-panel {
+    background: var(--card-bg);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border: 1px solid var(--border-color);
+    border-radius: 28px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 
+                inset 0 1px 3px rgba(255, 255, 255, 0.12);
+    padding: 2.2rem;
+    width: 100%;
+    transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), 
+                border-color 0.4s ease, 
+                box-shadow 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.glass-panel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -150%;
+    width: 150%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+    transform: skewX(-20deg);
+    transition: 0.75s;
+    pointer-events: none;
+}
+
+.glass-panel:hover::before {
+    left: 150%;
+}
+
+.glass-panel:hover {
+    border-color: rgba(255, 26, 83, 0.45);
+    box-shadow: 0 25px 55px rgba(255, 26, 83, 0.18), 0 20px 50px rgba(0, 0, 0, 0.7);
+    transform: translateY(-2px);
+}
+
+/* --- SCREENS --- */
+.screen {
+    display: none;
+    width: 100%;
+    animation: slideUpFade 0.6s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+.screen.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+@keyframes slideUpFade {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ============================================================
+   SCREEN 1: WELCOME / INTRO SCREEN
+   ============================================================ */
+.luxury-badge {
+    background: linear-gradient(135deg, #ff1a53, #9013fe);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 800;
+    padding: 0.5rem 1.2rem;
+    border-radius: 50px;
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    letter-spacing: 1.5px;
+    box-shadow: 0 6px 20px rgba(255, 26, 83, 0.45);
+    align-self: center;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    text-transform: uppercase;
+}
+
+.intro-card {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    border-color: rgba(255, 215, 0, 0.25);
+}
+
+.main-title {
+    font-family: var(--font-serif);
+    font-size: 3.1rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--text-light) 20%, #ffeaa7 50%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.6rem;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    letter-spacing: -0.5px;
+}
+
+.subtitle {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    margin-bottom: 2.2rem;
+    line-height: 1.6;
+    font-weight: 300;
+}
+
+.intro-instructions {
+    text-align: right;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 1.5rem;
+    border-radius: 20px;
+    margin-bottom: 2.2rem;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    line-height: 1.8;
+    font-size: 1rem;
+    color: var(--text-muted);
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.intro-instructions p {
+    margin-bottom: 1rem;
+}
+
+.intro-instructions p:last-child {
+    margin-bottom: 0;
+}
+
+.warning-text {
+    color: #ff9f43;
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-top: 1.2rem;
+    line-height: 1.5;
+    text-align: center;
+    text-shadow: 0 2px 8px rgba(255, 159, 67, 0.2);
+}
+
+/* ============================================================
+   BUTTONS — FULL Tactile & Glowing System
+   ============================================================ */
+.btn {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 1.15rem;
+    padding: 1rem 2.2rem;
+    border-radius: 50px; /* Luxury capsule shape */
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1.1);
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.6rem;
+    outline: none;
+    user-select: none;
+    -webkit-user-select: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0);
+    transition: background 0.2s ease;
+}
+
+.btn:active {
+    transform: translateY(2px) scale(0.97);
+}
+
+.btn:active::after {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    box-shadow: 0 5px 20px rgba(255, 26, 83, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 12px 30px var(--primary-glow), 0 0 15px var(--secondary-glow);
+}
+
+.btn-glow {
+    box-shadow: 0 0 25px rgba(255, 26, 83, 0.45), 0 0 45px rgba(144, 19, 254, 0.25);
+    animation: buttonPulse 2s infinite alternate;
+}
+
+@keyframes buttonPulse {
+    0% {
+        box-shadow: 0 0 15px rgba(255, 26, 83, 0.35), 0 0 30px rgba(144, 19, 254, 0.15);
+    }
+    100% {
+        box-shadow: 0 0 28px rgba(255, 26, 83, 0.7), 0 0 55px rgba(144, 19, 254, 0.4);
+    }
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03));
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: var(--text-light);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.35);
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+.btn-gold {
+    background: linear-gradient(135deg, #ffd700, #ff9f43);
+    color: #0d010a;
+    font-weight: 800;
+    box-shadow: 0 0 22px var(--gold-glow);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.btn-gold:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 15px 35px var(--gold-glow);
+}
+
+.btn-outline {
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: var(--text-muted);
+}
+
+.btn-outline:hover {
+    color: white;
+    border-color: rgba(255, 26, 83, 0.6);
+    background: rgba(255, 26, 83, 0.08);
+    transform: translateY(-1px);
+}
+
+/* Beautiful Circular Glass Controls */
+.btn-icon {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: white;
+    font-size: 1.1rem;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.btn-icon:hover {
+    background: rgba(255, 255, 255, 0.18);
+    border-color: var(--primary);
+    transform: scale(1.12);
+    box-shadow: 0 0 15px var(--primary-glow);
+}
+
+.btn-icon:active {
+    transform: scale(0.92);
+    background: rgba(255, 255, 255, 0.25);
+}
+
+/* ============================================================
+   SCREEN 2: STAGE INTRO
+   ============================================================ */
+.stage-intro-card {
+    border-color: rgba(144, 19, 254, 0.35);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3.5rem 2.2rem;
+}
+
+.stage-number-badge {
+    color: var(--gold);
+    font-size: 1.15rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 0.6rem;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+}
+
+.stage-title-large {
+    font-family: var(--font-serif);
+    font-size: 2.8rem;
+    margin-bottom: 1.6rem;
+    background: linear-gradient(135deg, #ffffff 10%, #ffc2d1 60%, var(--primary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+}
+
+.stage-emoji {
+    font-size: 5.5rem;
+    margin-bottom: 1.6rem;
+    animation: floatEmoji 4.5s infinite ease-in-out;
+    filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.4));
+}
+
+@keyframes floatEmoji {
+    0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+    50% { transform: translateY(-16px) rotate(6deg) scale(1.05); }
+}
+
+.stage-description {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    margin-bottom: 2.8rem;
+    line-height: 1.7;
+    max-width: 340px;
+}
+
+/* ============================================================
+   SCREEN 3: MAIN GAME SCREEN
+   ============================================================ */
+.game-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.2rem;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.badge {
+    padding: 0.5rem 1.1rem;
+    border-radius: 14px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.badge-stage {
+    background: rgba(255, 26, 83, 0.18);
+    border-color: rgba(255, 26, 83, 0.4);
+    color: #ff7597;
+    text-shadow: 0 0 8px rgba(255, 26, 83, 0.3);
+}
+
+.cards-count-container {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+.cards-count-container strong {
+    color: var(--gold);
+    font-size: 1.15rem;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+}
+
+.game-main {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* --- Card Stacking & 3D Flip System --- */
+.card-outer-container {
+    width: 100%;
+    height: 380px;
+    perspective: 2000px;
+    margin-bottom: 1rem;
+}
+
+.card-3d {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.85s cubic-bezier(0.19, 1, 0.22, 1);
+    cursor: pointer;
+}
+
+.card-3d.flipped {
+    transform: rotateY(-180deg);
+}
+
+.card-side {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 28px;
+    padding: 1.8rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+    border: 2px solid rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+}
+
+/* Filigree Inner Golden Frame */
+.card-side::before {
+    content: '';
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(255, 215, 0, 0.12);
+    border-radius: 20px;
+    pointer-events: none;
+}
+
+/* FRONT Side of Card (Face-down state - mysterious back cover) */
+.card-front {
+    background: radial-gradient(circle at center, #2e0521 0%, #12010c 70%, #060004 100%);
+    border-color: rgba(255, 215, 0, 0.2);
+}
+
+.card-front::after {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 1px dashed rgba(255, 26, 83, 0.25);
+    border-radius: 24px;
+    pointer-events: none;
+}
+
+.card-pattern {
+    position: absolute;
+    width: 160%;
+    height: 160%;
+    background-image: radial-gradient(rgba(255, 215, 0, 0.12) 1.2px, transparent 0);
+    background-size: 28px 28px;
+    opacity: 0.45;
+    pointer-events: none;
+}
+
+.card-logo {
+    font-size: 5.5rem;
+    margin-top: 3.5rem;
+    filter: drop-shadow(0 8px 20px rgba(255, 26, 83, 0.35));
+    animation: breathingLogo 3s infinite alternate ease-in-out;
+}
+
+@keyframes breathingLogo {
+    0% { transform: scale(0.95) rotate(-3deg); filter: drop-shadow(0 5px 10px rgba(255, 26, 83, 0.2)); }
+    100% { transform: scale(1.05) rotate(3deg); filter: drop-shadow(0 15px 25px rgba(255, 26, 83, 0.5)); }
+}
+
+.card-instruction-text {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 1.5px;
+    animation: pulseText 1.6s infinite alternate ease-in-out;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+}
+
+@keyframes pulseText {
+    0% { opacity: 0.55; transform: translateY(2px) scale(0.97); }
+    100% { opacity: 1; transform: translateY(-2px) scale(1.03); }
+}
+
+/* BACK Side of Card (Task revealed - luxurious satin) */
+.card-back {
+    background: linear-gradient(135deg, #2a051d 0%, #15000e 100%);
+    border-color: rgba(255, 26, 83, 0.35);
+    transform: rotateY(-180deg);
+    text-align: center;
+    padding: 1.8rem 1.5rem;
+}
+
+.card-back::after {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 1px dashed rgba(255, 26, 83, 0.2);
+    border-radius: 24px;
+    pointer-events: none;
+}
+
+.card-tag {
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--primary);
+    background: rgba(255, 26, 83, 0.16);
+    padding: 0.35rem 1rem;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 26, 83, 0.35);
+    flex-shrink: 0;
+    box-shadow: 0 4px 10px rgba(255, 26, 83, 0.15);
+    letter-spacing: 1px;
+    z-index: 1;
+}
+
+.task-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    flex-grow: 1;
+    width: 100%;
+    padding: 0.8rem 0;
+    z-index: 1;
+}
+
+.task-giver {
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin-bottom: 0.8rem;
+    color: var(--gold);
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+    flex-shrink: 0;
+    letter-spacing: 0.5px;
+}
+
+.task-text {
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.75;
+    color: var(--text-light);
+    max-height: 200px;
+    overflow-y: auto;
+    padding: 0 0.6rem;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 26, 83, 0.4) transparent;
+}
+
+.task-text::-webkit-scrollbar {
+    width: 4px;
+}
+
+.task-text::-webkit-scrollbar-thumb {
+    background: rgba(255, 26, 83, 0.4);
+    border-radius: 4px;
+}
+
+.card-footer {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.25);
+    letter-spacing: 1.5px;
+    flex-shrink: 0;
+    z-index: 1;
+}
+
+/* ============================================================
+   STAGE 5: DUAL DECK STYLING (Masculine & Feminine)
+   ============================================================ */
+.dual-deck-container {
+    width: 100%;
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.dual-deck-instruction {
+    font-size: 1rem;
+    color: var(--gold);
+    font-weight: 800;
+    margin-bottom: 1.4rem;
+    text-align: center;
+    line-height: 1.5;
+    text-shadow: 0 0 8px rgba(255, 215, 0, 0.2);
+}
+
+.decks-row {
+    display: flex;
+    width: 100%;
+    gap: 1.2rem;
+    justify-content: center;
+}
+
+.deck-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.deck-label {
+    font-size: 0.78rem;
+    font-weight: 800;
+    margin-bottom: 0.6rem;
+    text-align: center;
+    color: var(--text-muted);
+    line-height: 1.4;
+    transition: color 0.3s ease;
+}
+
+.mini-card {
+    width: 100%;
+    height: 250px;
+}
+
+.mini-card .card-side {
+    padding: 1.2rem 0.8rem;
+    border-radius: 20px;
+}
+
+.mini-card .card-side::before {
+    inset: 8px;
+    border-radius: 14px;
+}
+
+.deck-icon {
+    font-size: 3.2rem;
+    margin-top: 1.8rem;
+    animation: breathingMiniLogo 3s infinite alternate ease-in-out;
+}
+
+@keyframes breathingMiniLogo {
+    0% { transform: scale(0.96) rotate(-2deg); }
+    100% { transform: scale(1.04) rotate(2deg); }
+}
+
+/* Masculine Deck 🔵 */
+.male-front {
+    background: radial-gradient(circle at center, #071530 0%, #020714 80%, #000206 100%);
+    border-color: rgba(0, 240, 255, 0.35);
+    box-shadow: 0 10px 30px rgba(0, 240, 255, 0.15);
+}
+
+.male-front .card-side::before {
+    border-color: rgba(0, 240, 255, 0.18);
+}
+
+.male-front .card-instruction-text {
+    color: var(--neon-blue);
+    font-size: 0.95rem;
+    text-shadow: 0 0 10px var(--neon-blue-glow);
+}
+
+.male-back {
+    background: linear-gradient(135deg, #051430 0%, #010614 100%);
+    border-color: rgba(0, 240, 255, 0.45);
+    box-shadow: 0 12px 35px rgba(0, 240, 255, 0.2);
+}
+
+.male-back .card-side::before {
+    border-color: rgba(0, 240, 255, 0.18);
+}
+
+.male-tag {
+    color: var(--neon-blue);
+    background: rgba(0, 240, 255, 0.16);
+    border-color: rgba(0, 240, 255, 0.35);
+    box-shadow: 0 4px 10px rgba(0, 240, 255, 0.15);
+}
+
+.male-deck .deck-label {
+    text-shadow: 0 0 8px rgba(0, 240, 255, 0.15);
+}
+
+/* Feminine Deck 🔴 */
+.female-front {
+    background: radial-gradient(circle at center, #350818 0%, #150209 80%, #050002 100%);
+    border-color: rgba(255, 0, 127, 0.35);
+    box-shadow: 0 10px 30px rgba(255, 0, 127, 0.15);
+}
+
+.female-front .card-side::before {
+    border-color: rgba(255, 0, 127, 0.18);
+}
+
+.female-front .card-instruction-text {
+    color: var(--neon-pink);
+    font-size: 0.95rem;
+    text-shadow: 0 0 10px var(--neon-pink-glow);
+}
+
+.female-back {
+    background: linear-gradient(135deg, #300615 0%, #120108 100%);
+    border-color: rgba(255, 0, 127, 0.45);
+    box-shadow: 0 12px 35px rgba(255, 0, 127, 0.2);
+}
+
+.female-back .card-side::before {
+    border-color: rgba(255, 0, 127, 0.18);
+}
+
+.female-tag {
+    color: var(--neon-pink);
+    background: rgba(255, 0, 127, 0.16);
+    border-color: rgba(255, 0, 127, 0.35);
+    box-shadow: 0 4px 10px rgba(255, 0, 127, 0.15);
+}
+
+.female-deck .deck-label {
+    text-shadow: 0 0 8px rgba(255, 0, 127, 0.15);
+}
+
+.task-text-mini {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.6;
+    color: var(--text-light);
+    max-height: 130px;
+    overflow-y: auto;
+    padding: 0 0.4rem;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 26, 83, 0.4) transparent;
+}
+
+.task-text-mini::-webkit-scrollbar {
+    width: 3px;
+}
+
+.task-text-mini::-webkit-scrollbar-thumb {
+    background: rgba(255, 26, 83, 0.3);
+    border-radius: 3px;
+}
+
+/* ============================================================
+   TIMER SECTION (Sleek Capsule & Glowing Neon Ring)
+   ============================================================ */
+.timer-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 0.6rem;
+    margin-bottom: 0.8rem;
+    background: rgba(13, 1, 9, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 1.1rem 2.2rem;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 
+                inset 0 1px 2px rgba(255, 255, 255, 0.08);
+}
+
+.timer-circular-container {
+    position: relative;
+    width: 96px;
+    height: 96px;
+}
+
+.timer-svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.timer-bg-circle {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.07);
+    stroke-width: 5.5;
+}
+
+.timer-progress-circle {
+    fill: none;
+    stroke: var(--primary);
+    stroke-width: 5.5;
+    stroke-linecap: round;
+    stroke-dasharray: 283; /* 2 * PI * r (r=45) */
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1s linear, stroke 0.4s ease;
+    filter: drop-shadow(0 0 6px var(--primary-glow));
+}
+
+.timer-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--text-light);
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+.timer-controls {
+    display: flex;
+    gap: 1.2rem;
+    margin-top: 0.8rem;
+}
+
+/* ============================================================
+   GAME ACTIONS FOOTER
+   ============================================================ */
+.game-footer-actions {
+    width: 100%;
+    display: flex;
+    gap: 0.8rem;
+    margin-top: 0.8rem;
+    flex-wrap: wrap;
+    z-index: 1;
+}
+
+.game-footer-actions .btn {
+    flex: 1;
+    min-width: 0;
+}
+
+/* ============================================================
+   SCREEN 4: EPIC GAME OVER / CLASSY CLIMAX SCREEN
+   ============================================================ */
+.game-over-card {
+    border-color: var(--gold);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 3.5rem 2.2rem;
+    box-shadow: 0 25px 60px rgba(255, 215, 0, 0.2), 0 20px 50px rgba(0, 0, 0, 0.7);
+}
+
+.climax-fire {
+    font-size: 5rem;
+    margin-bottom: 1.6rem;
+    filter: drop-shadow(0 0 15px var(--gold));
+    animation: heartbeat 1.5s infinite ease-in-out;
+}
+
+.climax-title {
+    font-family: var(--font-serif);
+    font-size: 3rem;
+    margin-bottom: 0.6rem;
+    background: linear-gradient(135deg, #ffffff 10%, #fff0b3 50%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+}
+
+.climax-subtitle {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    margin-bottom: 2.2rem;
+    font-weight: 300;
+}
+
+.climax-body {
+    background: rgba(0, 0, 0, 0.45);
+    padding: 1.6rem;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 215, 0, 0.15);
+    margin-bottom: 2.8rem;
+    line-height: 1.8;
+    font-size: 1.08rem;
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.climax-body p {
+    margin-bottom: 1.1rem;
+}
+
+.climax-body p:last-child {
+    margin-bottom: 0;
+}
+
+.climax-bold {
+    color: var(--gold);
+    font-weight: 800;
+    font-size: 1.2rem;
+    text-shadow: 0 0 8px rgba(255, 215, 0, 0.25);
+}
+
+.climax-heart {
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 1.15rem;
+    animation: heartbeat 1.2s infinite ease-in-out;
+    display: inline-block;
+}
+
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    15% { transform: scale(1.12); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.18); }
+    60%, 100% { transform: scale(1); }
+}
+
+/* ============================================================
+   ANIMATIONS & EFFECTS
+   ============================================================ */
+.animate-pulse {
+    animation: pulseEffect 2s infinite alternate ease-in-out;
+}
+
+@keyframes pulseEffect {
+    from { transform: scale(0.96); opacity: 0.85; }
+    to { transform: scale(1.04); opacity: 1; }
+}
+
+/* ============================================================
+   MOBILE RESPONSIVENESS (PERFECT FIT SYSTEM)
+   ============================================================ */
+@media (max-width: 420px) {
+    .app-container {
+        padding: 1rem;
+    }
+    .glass-panel {
+        padding: 1.6rem;
+        border-radius: 24px;
+    }
+    .main-title {
+        font-size: 2.5rem;
+    }
+    .card-outer-container {
+        height: 330px;
+    }
+    .mini-card {
+        height: 220px;
+    }
+    .task-text {
+        font-size: 1.05rem;
+        line-height: 1.65;
+    }
+    .task-text-mini {
+        font-size: 0.9rem;
+        line-height: 1.55;
+    }
+    .climax-title {
+        font-size: 2.4rem;
+    }
+    .btn {
+        padding: 0.9rem 1.8rem;
+        font-size: 1.05rem;
+    }
+    .card-side {
+        padding: 1.4rem 1rem;
+    }
+    .decks-row {
+        gap: 0.8rem;
+    }
+    .deck-label {
+        font-size: 0.72rem;
+    }
+    .timer-section {
+        padding: 1rem 1.6rem;
+        border-radius: 20px;
+    }
+    .timer-circular-container {
+        width: 86px;
+        height: 86px;
+    }
+    .timer-text {
+        font-size: 1.25rem;
+    }
+}
+
+@media (max-height: 720px) {
+    .app-container {
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+    }
+    .card-outer-container {
+        height: 290px;
+    }
+    .mini-card {
+        height: 195px;
+    }
+    .stage-emoji {
+        font-size: 3.8rem;
+        margin-bottom: 1rem;
+    }
+    .stage-intro-card {
+        padding: 2.2rem 1.6rem;
+    }
+    .task-text {
+        font-size: 1rem;
+        line-height: 1.6;
+        max-height: 140px;
+    }
+    .task-text-mini {
+        font-size: 0.85rem;
+        max-height: 95px;
+    }
+    .main-title {
+        font-size: 2.4rem;
+        margin-bottom: 0.4rem;
+    }
+    .subtitle {
+        margin-bottom: 1.4rem;
+    }
+    .intro-instructions {
+        padding: 1.1rem;
+        margin-bottom: 1.4rem;
+        font-size: 0.9rem;
+    }
+}
